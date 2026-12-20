@@ -56,6 +56,13 @@ jobs:
           test -f bundle/scripts/validate_service.sh
           (cd bundle && zip -r ../backend-bundle.zip .)
 
+      - name: Debug OIDC configuration
+        run: |
+          echo "Repository: ${{ github.repository }}"
+          echo "Branch: ${{ github.ref }}"
+          echo "Role ARN: ${{ vars.AWS_ROLE_ARN }}"
+          echo "OIDC permission: configured"
+
       - name: Configure AWS credentials via GitHub OIDC
         uses: aws-actions/configure-aws-credentials@v4
         with:
