@@ -3,34 +3,25 @@ os: linux
 
 files:
   - source: application.jar
-    destination: /opt/production-app/staging
-    overwrite: true
-
-permissions:
-  - object: /opt/production-app/staging
-    pattern: "**"
-    owner: appuser
-    group: appuser
-    mode: 750
-    type:
-      - file
+    destination: /tmp/codedeploy-backend
 
 hooks:
   ApplicationStop:
     - location: scripts/application_stop.sh
       timeout: 60
       runas: root
-
+  BeforeInstall:
+    - location: scripts/before_install.sh
+      timeout: 60
+      runas: root
   AfterInstall:
     - location: scripts/application_install.sh
       timeout: 120
       runas: root
-
   ApplicationStart:
     - location: scripts/application_start.sh
       timeout: 120
       runas: root
-
   ValidateService:
     - location: scripts/validate_service.sh
       timeout: 180
